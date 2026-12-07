@@ -1,0 +1,13 @@
+# Theme folder: block direct downloads of notes/config files (Apache / LiteSpeed).
+# Nginx ignores this file. See GO-LIVE-CHECKLIST.md for the Nginx rule.
+Options -Indexes
+
+<FilesMatch "\.(txt|md|json|lock|log|sh|pl)$">
+	<IfModule mod_authz_core.c>
+		Require all denied
+	</IfModule>
+	<IfModule !mod_authz_core.c>
+		Order allow,deny
+		Deny from all
+	</IfModule>
+</FilesMatch>
